@@ -1,9 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn how the Campus Life Super App uses the Open-Meteo Weather API to display current weather information.">
+
     <title>API Information | Campus Life</title>
 
     <!-- Bootstrap CSS -->
@@ -20,16 +22,28 @@
             <a class="navbar-brand fw-bold" href="index.html">Campus Life</a>
 
             <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
-                    <li class="nav-item"><a class="nav-link" href="weather.html">Weather</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="api.html">API Info</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="events.html">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="weather.html">Weather</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="api.html" aria-current="page">API Info</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -39,7 +53,9 @@
     <header class="welcome-section text-center">
         <div class="container">
             <h1>API Information</h1>
-            <p class="lead">Learn how the Campus Life Super App uses outside information.</p>
+            <p class="lead">
+                Learn how the Campus Life Super App uses outside information.
+            </p>
         </div>
     </header>
 
@@ -50,41 +66,49 @@
 
         <div class="row g-4">
 
+            <!-- Weather API Card -->
             <div class="col-md-6">
                 <div class="card h-100 shadow-sm">
                     <div class="card-body">
-                        <h3>Open-Meteo Weather API</h3>
-                        <p>
+                        <h3 class="card-title">Open-Meteo Weather API</h3>
+
+                        <p class="card-text">
                             Our application uses the Open-Meteo API
                             to retrieve current weather information
                             for LaGrange, Georgia.
                         </p>
+
                         <ul>
                             <li>Current temperature</li>
                             <li>Weather conditions</li>
                             <li>Wind speed</li>
                             <li>Humidity</li>
                         </ul>
+
                         <a href="https://open-meteo.com/"
-                           target="_blank" rel="noopener noreferrer"
-                           class="btn btn-primary">
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary">
                             Visit Open-Meteo
                         </a>
                     </div>
                 </div>
             </div>
 
+            <!-- API Explanation Card -->
             <div class="col-md-6">
                 <div class="card h-100 shadow-sm">
                     <div class="card-body">
-                        <h3>Why APIs Matter</h3>
-                        <p>
+                        <h3 class="card-title">Why APIs Matter</h3>
+
+                        <p class="card-text">
                             APIs allow different applications to
                             communicate and share information.
                             They help websites retrieve updated
                             information without manually entering
                             every piece of data.
                         </p>
+
                         <ul>
                             <li>Retrieve outside information</li>
                             <li>Display updated data</li>
@@ -98,13 +122,17 @@
         </div>
 
         <!-- Project Information -->
-        <section class="bg-light rounded p-4 mt-5 text-center">
-            <h3>About This Project</h3>
+        <section class="bg-light rounded p-4 mt-5 text-center"
+            aria-labelledby="project-info-heading">
+
+            <h3 id="project-info-heading">About This Project</h3>
+
             <p>
                 The Campus Life Super App is designed to help
                 LaGrange College students stay connected with
                 campus activities and useful information.
             </p>
+
             <p>
                 This project combines HTML, CSS, Bootstrap,
                 JavaScript, and API integration.
@@ -118,8 +146,12 @@
         <p class="mb-0">Campus Life Super App | LaGrange College | 2026</p>
     </footer>
 
+    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
     <script src="js/script.js"></script>
 
 </body>
 </html>
+
