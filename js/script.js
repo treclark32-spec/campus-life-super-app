@@ -1,4 +1,4 @@
-
+```javascript
 // Helper function to safely update page text
 function updateText(id, message) {
     const element = document.getElementById(id);
@@ -39,8 +39,10 @@ function getWeatherDescription(code) {
     if (code === 2) return "Partly cloudy";
     if (code === 3) return "Cloudy";
     if (code === 45 || code === 48) return "Foggy";
-    if (code >= 51 && code <= 57) return "Drizzle";
-    if (code >= 61 && code <= 67) return "Rain";
+    if (code >= 51 && code <= 55) return "Light to moderate drizzle";
+    if (code >= 56 && code <= 57) return "Freezing drizzle";
+    if (code >= 61 && code <= 65) return "Rain";
+    if (code >= 66 && code <= 67) return "Freezing rain";
     if (code >= 71 && code <= 77) return "Snow";
     if (code >= 80 && code <= 82) return "Rain showers";
     if (code >= 85 && code <= 86) return "Snow showers";
@@ -62,6 +64,7 @@ if (weatherButton) {
         }
 
         weatherButton.disabled = true;
+        weatherButton.textContent = "Loading...";
 
         // LaGrange, Georgia coordinates
         const url = "https://api.open-meteo.com/v1/forecast?latitude=33.0393&longitude=-85.0313&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto";
@@ -80,6 +83,16 @@ if (weatherButton) {
             }
 
             const current = data.current;
+
+            // Check that the weather information is available
+            if (
+                current.temperature_2m == null ||
+                current.relative_humidity_2m == null ||
+                current.wind_speed_10m == null ||
+                current.weather_code == null
+            ) {
+                throw new Error("Some weather information is missing.");
+            }
 
             // Display current weather information
             updateText(
@@ -109,14 +122,16 @@ if (weatherButton) {
         } catch (error) {
             if (status) {
                 status.textContent =
-                    "Unable to load weather. Please try again.";
+                    "Unable to load weather. Please check your connection and try again.";
             }
 
             console.error("Weather API Error:", error);
 
         } finally {
             weatherButton.disabled = false;
+            weatherButton.textContent = "Get Current Weather";
         }
     });
 }
+```
 
