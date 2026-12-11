@@ -1,9 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore student activities, athletics, and campus events at LaGrange College.">
+
     <title>Campus Events | Campus Life</title>
 
     <!-- Bootstrap CSS -->
@@ -20,16 +22,28 @@
             <a class="navbar-brand fw-bold" href="index.html">Campus Life</a>
 
             <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="events.html">Events</a></li>
-                    <li class="nav-item"><a class="nav-link" href="weather.html">Weather</a></li>
-                    <li class="nav-item"><a class="nav-link" href="api.html">API Info</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="events.html" aria-current="page">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="weather.html">Weather</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="api.html">API Info</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -39,45 +53,55 @@
     <header class="welcome-section text-center">
         <div class="container">
             <h1>Campus Events</h1>
-            <p class="lead">Find activities, connect with students, and get involved at LaGrange College.</p>
+            <p class="lead">
+                Find activities, connect with students, and get involved at LaGrange College.
+            </p>
         </div>
     </header>
 
     <!-- Events Section -->
     <main class="container my-5">
-
         <h2 class="text-center mb-4">Upcoming Campus Activities</h2>
 
         <div class="row g-4">
 
+            <!-- Welcome Week Card -->
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">
                     <div class="card-body">
                         <h3 class="card-title">Welcome Week</h3>
                         <p class="text-primary fw-bold">Campus Community</p>
-                        <p>Meet new students, connect with classmates, and explore campus activities.</p>
+                        <p>
+                            Meet new students, connect with classmates, and explore campus activities.
+                        </p>
                         <span class="badge bg-primary">Student Life</span>
                     </div>
                 </div>
             </div>
 
+            <!-- Campus Sports Card -->
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">
                     <div class="card-body">
                         <h3 class="card-title">Campus Sports</h3>
                         <p class="text-primary fw-bold">Athletics</p>
-                        <p>Support LaGrange College athletic teams and enjoy campus sporting events.</p>
+                        <p>
+                            Support LaGrange College athletic teams and enjoy campus sporting events.
+                        </p>
                         <span class="badge bg-success">Sports</span>
                     </div>
                 </div>
             </div>
 
+            <!-- Student Activities Card -->
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">
                     <div class="card-body">
                         <h3 class="card-title">Student Activities</h3>
                         <p class="text-primary fw-bold">Student Organizations</p>
-                        <p>Discover opportunities to meet people, join organizations, and get involved.</p>
+                        <p>
+                            Discover opportunities to meet people, join organizations, and get involved.
+                        </p>
                         <span class="badge bg-warning text-dark">Activities</span>
                     </div>
                 </div>
@@ -86,17 +110,17 @@
         </div>
 
         <!-- Event Interaction -->
-        <section class="text-center mt-5 p-4 bg-light rounded">
-            <h3>Get Involved!</h3>
+        <section class="text-center mt-5 p-4 bg-light rounded"
+            aria-labelledby="get-involved-heading">
+            <h3 id="get-involved-heading">Get Involved!</h3>
             <p>Click below to show your interest in campus activities.</p>
 
-            <button class="btn btn-primary" id="eventButton">
+            <button class="btn btn-primary" id="eventButton" type="button">
                 I'm Interested
             </button>
 
-            <p id="eventMessage" class="mt-3 fw-bold"></p>
+            <p id="eventMessage" class="mt-3 fw-bold" aria-live="polite"></p>
         </section>
-
     </main>
 
     <!-- Footer -->
@@ -104,8 +128,12 @@
         <p class="mb-0">Campus Life Super App | LaGrange College | 2026</p>
     </footer>
 
+    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
     <script src="js/script.js"></script>
 
 </body>
 </html>
+```
